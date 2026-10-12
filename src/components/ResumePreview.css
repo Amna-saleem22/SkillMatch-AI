@@ -1,0 +1,32 @@
+/* src/components/ResumePreview.css */
+.resume-preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.resume-preview__scaler {
+  transform-origin: top left;
+  will-change: transform;
+}
+
+.resume-preview__sheet {
+  background: #ffffff;
+  box-shadow: var(--shadow-lg);
+  border-radius: 2px;
+}
+
+@media print {
+  .resume-preview__scaler {
+    transform: none !important;
+    width: auto !important;
+  }
+
+  .resume-preview {
+    height: auto !important;
+  }
+
+  .resume-preview__sheet {
+    box-shadow: none;
+  }
+}

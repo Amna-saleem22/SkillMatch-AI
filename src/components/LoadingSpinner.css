@@ -1,0 +1,39 @@
+/* src/components/LoadingSpinner.css */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.loading-spinner--inline {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.loading-spinner__icon {
+  color: var(--color-accent);
+  flex: none;
+}
+
+.loading-spinner__label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.loading-spinner--sm .loading-spinner__label {
+  font-size: 0.78rem;
+}
+
+.loading-spinner--lg .loading-spinner__label {
+  font-size: 0.95rem;
+}
+
+/* Full page centered variant used by Suspense fallbacks */
+.loading-spinner--fullpage {
+  min-height: 60vh;
+  width: 100%;
+}

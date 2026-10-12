@@ -1,0 +1,394 @@
+/* src/templates/templates.css */
+/* Shared document styles for all resume templates.
+   Rendered at true A4 pixel width (794px) for faithful PDF export. */
+
+.tpl {
+  width: 794px;
+  min-height: 1123px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  --tpl-accent: #1e3a8a;
+  --tpl-ink: #111827;
+  --tpl-muted: #4b5563;
+  --tpl-rule: #e5e7eb;
+}
+
+.tpl * {
+  box-sizing: border-box;
+}
+
+.tpl h1,
+.tpl h2,
+.tpl h3,
+.tpl p,
+.tpl ul {
+  margin: 0;
+}
+
+/* Header */
+.tpl-header {
+  margin-bottom: 18px;
+}
+
+.tpl-name {
+  font-size: 22pt;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--tpl-ink);
+}
+
+.tpl-role {
+  margin-top: 3px;
+  font-size: 11.5pt;
+  font-weight: 500;
+  color: var(--tpl-accent);
+}
+
+.tpl-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 9.5pt;
+  color: var(--tpl-muted);
+}
+
+.tpl-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tpl-contact li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Sections */
+.tpl-section {
+  margin-top: 16px;
+}
+
+.tpl-section:first-of-type {
+  margin-top: 0;
+}
+
+.tpl-section__title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tpl-accent);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--tpl-rule);
+  margin-bottom: 9px;
+}
+
+/* Entries */
+.tpl-entry {
+  margin-bottom: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tpl-entry:last-child {
+  margin-bottom: 0;
+}
+
+.tpl-entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.tpl-entry__title {
+  font-size: 10.8pt;
+  font-weight: 650;
+  color: var(--tpl-ink);
+}
+
+.tpl-entry__meta {
+  font-size: 9.3pt;
+  color: var(--tpl-muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.tpl-entry__sub {
+  font-size: 9.8pt;
+  color: var(--tpl-muted);
+  margin-top: 1px;
+}
+
+/* Bullets */
+.tpl-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+
+.tpl-bullets li {
+  position: relative;
+  padding-left: 13px;
+  margin-bottom: 3px;
+  font-size: 10pt;
+  line-height: 1.5;
+}
+
+.tpl-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--tpl-accent);
+}
+
+.tpl-paragraph {
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+/* Skill chips / inline lists */
+.tpl-inline-list {
+  font-size: 10pt;
+  line-height: 1.6;
+}
+
+.tpl-inline-list strong {
+  font-weight: 600;
+  color: var(--tpl-ink);
+}
+
+.tpl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tpl-chips li {
+  padding: 1.5px 7px;
+  border-radius: 3px;
+  background: rgba(30, 58, 138, 0.07);
+  font-size: 9.3pt;
+  color: var(--tpl-ink);
+}
+
+.tpl-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.tpl-empty {
+  font-size: 9.5pt;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.tpl-link {
+  color: var(--tpl-accent);
+  text-decoration: none;
+}
+
+
+
+
+/* src/templates/templates.css — append these template-specific rules */
+
+/* ---------- Modern ---------- */
+.tpl--modern {
+  --tpl-accent: #1e3a8a;
+  padding: 46px 52px;
+}
+
+.tpl-header--modern {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #1e3a8a;
+}
+
+.tpl-header__bar {
+  width: 5px;
+  border-radius: 3px;
+  background: #1e3a8a;
+  flex: none;
+}
+
+.tpl-header__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tpl--modern .tpl-section__title {
+  border-bottom-color: #dbeafe;
+}
+
+/* ---------- Minimal ---------- */
+.tpl--minimal {
+  --tpl-accent: #111827;
+  --tpl-rule: #d1d5db;
+  padding: 56px 60px;
+  font-size: 10.5pt;
+}
+
+.tpl--minimal .tpl-name {
+  font-size: 21pt;
+  font-weight: 600;
+}
+
+.tpl--minimal .tpl-role {
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.tpl--minimal .tpl-section__title {
+  color: #111827;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 6px;
+  font-size: 9.5pt;
+  letter-spacing: 0.14em;
+}
+
+.tpl--minimal .tpl-bullets li::before {
+  background: #9ca3af;
+}
+
+.tpl-contact-line {
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 9.5pt;
+}
+
+/* ---------- Corporate ---------- */
+.tpl--corporate {
+  --tpl-accent: #0f172a;
+  --tpl-rule: #cbd5e1;
+  padding: 48px 56px;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.tpl--corporate .tpl-name {
+  font-size: 20pt;
+  letter-spacing: 0.01em;
+}
+
+.tpl-header--corporate {
+  text-align: center;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #0f172a;
+  margin-bottom: 18px;
+}
+
+.tpl-header--corporate .tpl-role {
+  color: #334155;
+  font-size: 11pt;
+}
+
+.tpl-header--corporate .tpl-contact-line {
+  margin-top: 4px;
+  font-size: 9.3pt;
+  color: #475569;
+}
+
+.tpl--corporate .tpl-section__title {
+  font-size: 10pt;
+  letter-spacing: 0.12em;
+}
+
+.tpl--corporate .tpl-bullets li::before {
+  border-radius: 0;
+  width: 3px;
+  height: 3px;
+}
+
+/* ---------- Creative ---------- */
+.tpl--creative {
+  --tpl-accent: #0e7490;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  padding: 0;
+  min-height: 1123px;
+}
+
+.tpl-sidebar {
+  background: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  padding: 42px 26px;
+}
+
+.tpl-sidebar__block + .tpl-sidebar__block {
+  margin-top: 22px;
+}
+
+.tpl-sidebar__title {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0e7490;
+  margin-bottom: 8px;
+}
+
+.tpl-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9.3pt;
+  line-height: 1.5;
+  color: #334155;
+  word-break: break-word;
+}
+
+.tpl-sidebar__list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tpl-sidebar__meta {
+  display: block;
+  font-size: 8.6pt;
+  color: #64748b;
+}
+
+.tpl--creative .tpl-chips {
+  gap: 4px;
+}
+
+.tpl--creative .tpl-chips li {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 8.8pt;
+}
+
+.tpl-main {
+  padding: 42px 38px;
+  min-width: 0;
+}
+
+.tpl--creative .tpl-name {
+  font-size: 21pt;
+}
+
+.tpl--creative .tpl-section__title {
+  border-bottom-color: #cffafe;
+}
